@@ -1,5 +1,6 @@
 // Faux environnement Scriptable, volontairement strict : lire ou écrire un membre absent de la
-// liste blanche lève une erreur. Il attrape les fautes d'API ; il ne remplace pas un essai sur iPhone.
+// liste blanche lève une erreur. Cette liste n'a pas pu être comparée page à page à la documentation
+// officielle (https://scriptable.app/docs/). Il attrape les fautes d'API ; il ne remplace pas un essai sur iPhone.
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.join(__dirname, "..");
 

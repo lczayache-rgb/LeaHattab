@@ -30,6 +30,11 @@ async function choose(title, options, message) {
   return a.presentSheet(); // -1 si annulé
 }
 
+// Le type de clavier est un confort : son absence ne doit jamais bloquer la saisie.
+function keyboard(field, method) {
+  if (typeof field[method] === "function") field[method]();
+}
+
 async function pickDate(core, current) {
   const now = new Date();
   const opts = ["Aujourd'hui", "Hier", "Autre date…"];
@@ -65,13 +70,13 @@ async function runForm(core, existing) {
     a.message = (error ? `⚠️ ${error}\n\n` : "") +
       "1. Distance (km)\n2. Durée : 25:10 ou 25,10 = 25 min 10 s\n3. FC moyenne\n4. Dénivelé + (m)\n5. Ressenti de 1 à 10\n6. VO2 max affichée par la montre" +
       (type === "intervals" ? "\n7. Allure des répétitions (/km)" : "") + "\nSeules distance et durée sont obligatoires.";
-    a.addTextField("Distance, ex. 5,02", v.dist).setDecimalPadKeyboard();
-    a.addTextField("Durée, ex. 25:10", v.dur).setNumbersAndPunctuationKeyboard();
-    a.addTextField("FC moyenne", v.hr).setNumberPadKeyboard();
-    a.addTextField("Dénivelé + (m)", v.elev).setNumberPadKeyboard();
-    a.addTextField("Ressenti 1-10", v.rpe).setNumberPadKeyboard();
-    a.addTextField("VO2 max", v.vo2).setDecimalPadKeyboard();
-    if (type === "intervals") a.addTextField("Allure répétitions, ex. 4:55", v.rep).setNumbersAndPunctuationKeyboard();
+    keyboard(a.addTextField("Distance, ex. 5,02", v.dist), "setDecimalPadKeyboard");
+    keyboard(a.addTextField("Durée, ex. 25:10", v.dur), "setNumbersAndPunctuationKeyboard");
+    keyboard(a.addTextField("FC moyenne", v.hr), "setNumberPadKeyboard");
+    keyboard(a.addTextField("Dénivelé + (m)", v.elev), "setNumberPadKeyboard");
+    keyboard(a.addTextField("Ressenti 1-10", v.rpe), "setNumberPadKeyboard");
+    keyboard(a.addTextField("VO2 max", v.vo2), "setDecimalPadKeyboard");
+    if (type === "intervals") keyboard(a.addTextField("Allure répétitions, ex. 4:55", v.rep), "setNumbersAndPunctuationKeyboard");
     a.addTextField("Note", v.note);
     a.addAction("Continuer");
     a.addCancelAction("Annuler");

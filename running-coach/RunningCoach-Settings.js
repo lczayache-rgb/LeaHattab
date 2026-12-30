@@ -39,7 +39,7 @@ async function form(core, title, fields, message) {
     a.message = (error ? `⚠️ ${error}\n\n` : "") + fields.map((f, i) => `${i + 1}. ${f.label}`).join("\n") + (message ? `\n\n${message}` : "");
     fields.forEach((f, i) => {
       const t = a.addTextField(f.label, values[i]);
-      if (f.parse !== "text") t.setNumbersAndPunctuationKeyboard();
+      if (f.parse !== "text") keyboard(t, "setNumbersAndPunctuationKeyboard");
     });
     a.addAction("Enregistrer");
     a.addCancelAction("Annuler");
@@ -55,6 +55,10 @@ async function form(core, title, fields, message) {
     if (!bad.length) return out;
     error = `Valeur à corriger : ${bad.join(", ")}.`;
   }
+}
+// Le type de clavier est un confort : son absence ne doit jamais bloquer la saisie.
+function keyboard(field, method) {
+  if (typeof field[method] === "function") field[method]();
 }
 const show = (v) => (v == null ? "" : String(v).replace(".", ","));
 
